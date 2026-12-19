@@ -10,8 +10,7 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 في حال مواجهة أي مشكلة يرجى التواصل على:
 @Aliblbe
-
-❤️ بالتوفيق ❤️"""
+❤️ بالتوفيق ❤️
 
     keyboard = [
         [InlineKeyboardButton("تعبئة حساب 💰", callback_data="topup"),
