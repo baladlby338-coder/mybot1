@@ -1,17 +1,23 @@
-import telebot
-import os
-from flask import Flask
-TOKEN = os.environ.get("BOT_TOKEN")
-bot = telebot.TeleBot(TOKEN)
-app = Flask(__name__)
-@app.route(chr(47))
-def home():
-    return chr(66)+chr(111)+chr(116)+chr(32)+chr(105)+chr(115)+chr(32)+chr(114)+chr(117)+chr(110)+chr(110)+chr(105)+chr(110)+chr(103)
-@bot.message_handler(commands=[chr(115)+chr(116)+chr(97)+chr(114)+chr(116)])
-def start(message):
-    bot.reply_to(message, chr(65)+chr(104)+chr(108)+chr(97))
-@bot.message_handler(func=lambda message: True)
-def echo(message):
-    bot.reply_to(message, message.text)
-if __name__ == chr(95)+chr(95)+chr(109)+chr(97)+chr(105)+chr(110)+chr(95)+chr(95):
-    bot.polling(none_stop=True)
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes, MessageHandler, filters
+
+TOKEN = "8273203399:AAFEEI7zg6PmsPWP1Dt7N3mFDoyNj59huHk"
+ADMIN = "@Aliblbe"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    text = """أهلا وسهلا بك في بوت وكيل الشحن الادلبي ❤️
+الرجاء اختيار طلبك من القائمة في الأسفل وشكراً.
+
+في حال مواجهة أي مشكلة يرجى التواصل على:
+@يوزرك_انت
+
+❤️ بالتوفيق ❤️"""
+
+    keyboard = [
+        [InlineKeyboardButton("تعبئة حساب 💰", callback_data="topup"),
+         InlineKeyboardButton("انشاء حساب 🆕", callback_data="create")],
+        [InlineKeyboardButton("سحب رصيد من الحساب", callback_data="withdraw_acc"),
+         InlineKeyboardButton("سحب رصيد من البوت", callback_data="withdraw_bot")],
+        [InlineKeyboardButton("رابط تنزيل التطبيق 📥", callback_data="download"),
+         InlineKeyboardButton("موقع ايشانسي 🌐", callback_data="website")],
+        [InlineKeyboardButton("قناة ربح ايفون والاموال 📢", callback_data="channel")
