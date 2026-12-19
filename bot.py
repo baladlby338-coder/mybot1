@@ -8,7 +8,7 @@ bot = telebot.TeleBot(TOKEN)
 
 app = Flask(__name__)
 
-@app.route(˝/˝)
+@app.route(chr(47))
 def home():
     return "Bot is running!"
 
