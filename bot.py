@@ -1,29 +1,17 @@
-import os
-import threading
-from flask import Flask
 import telebot
-
-TOKEN = os.getenv("BOT_TOKEN")
+import os
+from flask import Flask
+TOKEN = os.environ.get("BOT_TOKEN")
 bot = telebot.TeleBot(TOKEN)
-
 app = Flask(__name__)
-
 @app.route(chr(47))
 def home():
-    return "Bot is running!"
-
-@bot.message_handler(commands=[ start ])
-def start(m):
-    bot.reply_to(m, "اهلا ! البوت شغال ✅")
-
-@bot.message_handler(func=lambda m: True)
-def echo(m):
-    bot.reply_to(m, "وصلتني رسالتك: " + m.text)
-
-def run_bot():
-    bot.polling(non_stop=True)
-
-if __name__ == "__main__":
-    threading.Thread(target=run_bot).start()
-    port = int(os.environ.get("PORT", 10000))
-    app.run(host="0.0.0.0", port=port)
+    return chr(66)+chr(111)+chr(116)+chr(32)+chr(105)+chr(115)+chr(32)+chr(114)+chr(117)+chr(110)+chr(110)+chr(105)+chr(110)+chr(103)
+@bot.message_handler(commands=[chr(115)+chr(116)+chr(97)+chr(114)+chr(116)])
+def start(message):
+    bot.reply_to(message, chr(65)+chr(104)+chr(108)+chr(97))
+@bot.message_handler(func=lambda message: True)
+def echo(message):
+    bot.reply_to(message, message.text)
+if __name__ == chr(95)+chr(95)+chr(109)+chr(97)+chr(105)+chr(110)+chr(95)+chr(95):
+    bot.polling(none_stop=True)
